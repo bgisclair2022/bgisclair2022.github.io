@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projects | Blake Gisclair</title>
-<meta name="description" content="Research projects by Blake Gisclair: hyperspectral cancer-cell detection, PEEK-guided pruning, HALO, nuclear-event detection, ensembling and stochastic networks, with interactive demos.">
+<meta name="description" content="Research projects by Blake Gisclair: hyperspectral cancer-cell detection, PEEK-guided pruning (SmallSat and AIAA SciTech), HALO, nuclear-event detection, ensembling and stochastic networks, with interactive demos.">
 <link rel="canonical" href="https://bgisclair2022.github.io/projects.html">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blake Gisclair">
 <meta property="og:title" content="Projects | Blake Gisclair">
-<meta property="og:description" content="Research projects by Blake Gisclair: hyperspectral cancer-cell detection, PEEK-guided pruning, HALO, nuclear-event detection, ensembling and stochastic networks, with interactive demos.">
+<meta property="og:description" content="Research projects by Blake Gisclair: hyperspectral cancer-cell detection, PEEK-guided pruning (SmallSat and AIAA SciTech), HALO, nuclear-event detection, ensembling and stochastic networks, with interactive demos.">
 <meta property="og:url" content="https://bgisclair2022.github.io/projects.html">
 <meta property="og:image" content="https://bgisclair2022.github.io/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -86,14 +86,20 @@
     <article class="entry" id="satellites">
       <figure class="shot natural"><div class="frame"><img src="img/peek-variance.jpg" alt="A satellite input frame beside PEEK heatmaps for YOLOv5 module 1 (variance 193) and module 19 (variance 5,652)" loading="lazy"></div><figcaption>PEEK maps how much information each layer carries. Low-variance layers like module 1 are candidates for removal; high-variance layers like module 19 stay.</figcaption></figure>
       <h2>PEEK-guided pruning for spacecraft</h2>
-      <p class="meta">NETS Lab with Technetium Engineering &middot; Small Satellite Conference poster, 2025</p>
+      <p class="meta">NETS Lab with Technetium Engineering &middot; Small Satellite Conference poster, 2025 &middot; AIAA SciTech paper, 2027</p>
       <p>Spacecraft have strict limits on size, weight and power (SWaP), which rule out standard object-detection networks for rendezvous, proximity operations and docking. We used PEEK, an entropy-based explainability method, to find the YOLOv5 layers that carry the least information, removed them, and reconnected the network.</p>
       <ul>
         <li>Cut model size by up to 30% and compute by 25%, with only minor accuracy loss, on both YOLOv5 nano and small.</li>
         <li>Trained on satellite components: solar arrays, thrusters, antennas and bodies.</li>
       </ul>
-      <div class="links"><a href="https://digitalcommons.usu.edu/smallsat/2025/all2025/146/">Conference page</a><a href="publications.html">Related publications</a></div>
-      <ul class="tags"><li>YOLOv5</li><li>Model pruning</li><li>Explainability</li><li>Edge deployment</li></ul>
+      <p>In a first-author follow-up for AIAA SciTech 2027, I pruned the channels of a two-stage YOLO26 detector, comparing PEEK Variance with a topological criterion from persistent homology. We tested on satellites held out of training entirely, using synthetic renders of 17 satellites that we release with the paper.</p>
+      <ul>
+        <li>The two-stage pipeline finds thrusters where a single-stage detector almost never does.</li>
+        <li>Every pruned model stayed within 0.058 mAP@50 of the unpruned one.</li>
+        <li>Runs at 14 frames per second on an NVIDIA Jetson Orin Nano in FP16 with TensorRT.</li>
+      </ul>
+      <div class="links"><a href="https://digitalcommons.usu.edu/smallsat/2025/all2025/146/">Conference page</a><a href="topology-guided-peek-pruning.pdf">SciTech paper</a><a href="publications.html">Related publications</a></div>
+      <ul class="tags"><li>YOLOv5</li><li>YOLO26</li><li>Model pruning</li><li>Explainability</li><li>Topological data analysis</li><li>Edge deployment</li></ul>
     </article>
 
     <article class="entry" id="halo">
