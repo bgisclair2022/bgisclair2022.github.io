@@ -16,7 +16,8 @@ Plain HTML/CSS site, ready for GitHub Pages (push this folder as the
 - `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `img/share.jpg` - browser icons and the link-preview
   image (each page's <head> has matching description and og: tags)
 - `sitemap.xml`, `robots.txt` - for search engines; bump `lastmod` in the sitemap when a page changes
-- `photo.jpg`, `resume.pdf`, `halo.pdf`, `stochastic-network-resilience.pdf` - linked assets
+- `photo.jpg`, `resume.pdf`, `halo.pdf`, `stochastic-network-resilience.pdf`,
+  `topology-guided-peek-pruning.pdf` (AIAA SciTech paper) - linked assets
   (`resume.pdf` has the phone number and clearance removed; the original is in Downloads)
 - `tools/build_single.py` - merges all pages into `single-file/index.html`, one
   self-contained file used for the private Claude preview:
